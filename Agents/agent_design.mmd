@@ -1,0 +1,19 @@
+flowchart TD
+    E["Warehouse environment<br/>Grid, shelves and destination"]
+    P["Map input<br/>Read S, G and obstacles"]
+    S["Current state<br/>(row, column)"]
+    G["Goal state<br/>Cell G"]
+    D["Decision-making<br/>Breadth-First Search"]
+    A["Planned actions<br/>Up / Down / Left / Right"]
+    X["Execute move<br/>Update position"]
+    C{"Goal reached?"}
+    E --> P
+    P --> S
+    P --> G
+    S --> D
+    G --> D
+    D --> A
+    A --> X
+    X --> C
+    C -- "No" --> S
+    C -- "Yes" --> F["Task complete"]
